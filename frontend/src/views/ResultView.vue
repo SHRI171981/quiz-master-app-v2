@@ -228,6 +228,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 import { onMounted, ref, computed } from 'vue';
 import apiClient from '@/components/api/axios';
 import { formatDate } from '@/composables/useDateFormat';
@@ -259,7 +260,7 @@ const performanceBySubjectMap = computed(() => {
 const download = async () => {
   try{
     const response = await apiClient.post('/jobs/export/my-history');
-    alert(`${response.data.message}`)
+    toast(`${response.data.message}`)
   }
   catch(error){
     console.log(error)

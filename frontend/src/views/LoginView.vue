@@ -33,6 +33,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 import apiClient from '@/components/api/axios';
 import { useRouter } from 'vue-router';
 import { ref } from 'vue';
@@ -63,7 +64,7 @@ const login = async () => {
     else{
       router.push('/');
     }
-    alert("Login Successful")
+    toast("Login Successful")
   }
   catch(error){
     if (error.response){

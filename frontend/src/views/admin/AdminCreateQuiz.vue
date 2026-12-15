@@ -105,6 +105,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 import { ref } from 'vue';
 import { useAdminQuizStore } from '@/stores/admin/adminQuizStore';
 import { useRouter } from 'vue-router';
@@ -177,7 +178,7 @@ const removeOption = (questionIndex, optionIndex) => {
 const saveQuiz = () => {
   // console.log("Saving Quiz Data:", JSON.parse(JSON.stringify(quiz.value)));
   adminQuizStore.createQuiz(quiz.value);
-  alert('Quiz Created Successfully');
+  toast('Quiz Created Successfully');
   router.push('/admin/subjects')
 };
 </script>

@@ -105,6 +105,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 import { ref, onMounted } from 'vue';
 import { useAdminQuizStore } from '@/stores/admin/adminQuizStore';
 import { storeToRefs } from 'pinia';
@@ -170,7 +171,7 @@ const removeOption = (questionIndex, optionIndex) => {
 const updateQuiz = () => {
   // You will handle the API call to PATCH/PUT the updated quiz data here.
   adminQuizStore.updateQuiz(quiz.value);
-  alert('Quiz updated.');
+  toast('Quiz updated.');
   router.push('/admin/subjects');
 };
 

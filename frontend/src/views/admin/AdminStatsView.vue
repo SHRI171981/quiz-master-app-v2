@@ -181,6 +181,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 import apiClient from '@/components/api/axios';
 import { ref, computed, onMounted } from 'vue';
 
@@ -206,7 +207,7 @@ const fetchAttempts = async () => {
 const download = async () => {
   try{
     const response = await apiClient.post('/jobs/export/all-users');
-    alert(`${response.data.message}`);
+    toast(`${response.data.message}`);
   }
   catch(error){
     console.log(error);
