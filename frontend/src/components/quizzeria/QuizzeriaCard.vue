@@ -34,7 +34,8 @@ const props = defineProps(['quiz']);
 const router = useRouter();
 
 const viewResults = async () => {
-  quizStore.selectQuiz(props.quiz);
+  // an attempt record carries its own id, so point the store at the quiz it belongs to
+  quizStore.selectQuiz({ ...props.quiz, id: props.quiz.quiz_id });
   await quizStore.getAnswers();
   router.push(`/quiz/${selectedQuiz.value.id}`);
 }
