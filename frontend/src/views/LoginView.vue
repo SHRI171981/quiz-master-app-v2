@@ -55,8 +55,8 @@ const login = async () => {
     const response = await apiClient.post('/auth/login', data);
     const token = response.data.access_token;
     const role = response.data.user.role;
-    console.log(role);
     localStorage.setItem('token', token);
+    localStorage.setItem('username', response.data.user.username);
     localStorage.setItem('role', role);
     if(role === 'admin'){
       router.push('/admin')
