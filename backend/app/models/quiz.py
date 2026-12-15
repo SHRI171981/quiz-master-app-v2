@@ -1,3 +1,4 @@
+import os
 from app import db
 from datetime import datetime, timedelta
 from app.utils.formatters import format_time
@@ -62,6 +63,9 @@ class Quiz(db.Model):
     def is_ongoing(self):
         if not self.date or not self.time or not self.duration or not self.is_started or not self.is_active:
             return False
+        # Demo mode: keep started quizzes open so visitors can take them any time
+        if os.environ.get('QUIZ_ALWAYS_OPEN') == '1':
+            return True
         start_dt = datetime.combine(self.date, format_time(self.time))
         end_dt = start_dt + timedelta(minutes=self.duration)
         now = datetime.now()
