@@ -4,7 +4,7 @@
     <main class="container py-5">
       <!-- Welcome Header -->
       <header class="welcome-header mb-5">
-        <h1>Welcome back, Alex!</h1>
+        <h1>Welcome back, {{ username }}!</h1>
         <p class="lead text-muted">Ready to continue your learning journey?</p>
       </header>
 
@@ -56,7 +56,7 @@
 </template>
 
 <script setup>
-// No script logic is needed for this static page.
+const username = localStorage.getItem('username') || 'there';
 </script>
 
 <style scoped>

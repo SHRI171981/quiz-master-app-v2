@@ -190,6 +190,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 
 import { ref, reactive, onMounted } from 'vue';
 import { useAdminSubjectStore } from '@/stores/admin/adminSubjectStore';
@@ -255,15 +256,15 @@ const handleSubjectFormSubmit = async () => {
   switch (modalSubjectContent.value.mode) {
     case 'create':
       await adminSubjectStore.createSubject(formSubjectData);
-      alert('Subject Created');
+      toast('Subject Created');
       break;
     case 'edit':
       await adminSubjectStore.updateSubject(formSubjectData);
-      alert('Changes Saved');
+      toast('Changes Saved');
       break;
     case 'delete':
       await adminSubjectStore.deleteSubject(formSubjectData);
-      alert('Subject Deleted');
+      toast('Subject Deleted');
       break;
     default:
       break;
@@ -311,17 +312,17 @@ const handleChapterFormSubmit = async () => {
   switch (modalChapterContent.value.mode) {
     case 'create':
       await adminChapterStore.createChapter(formChapterData);
-      alert('Chapter Created');
+      toast('Chapter Created');
       router.push('/admin/subjects');
       break;
     case 'edit':
       await adminChapterStore.updateChapter(formChapterData);
-      alert('Changes Saved');
+      toast('Changes Saved');
       router.push('/admin/subjects');
       break;
     case 'delete':
       await adminChapterStore.deleteChapter(formChapterData);
-      alert('Chapter Deleted');
+      toast('Chapter Deleted');
       router.push('/admin/subjects');
       break;
     default:
@@ -369,7 +370,7 @@ const deleteQuiz = (quiz) => {
 
 const handleQuizFormSubmit = async () => {
     await adminQuizStore.deleteQuiz(formQuizData);
-    alert('Quiz deleted successfully');
+    toast('Quiz deleted successfully');
     closeQuizModal();
 };
 

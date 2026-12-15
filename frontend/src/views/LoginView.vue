@@ -33,6 +33,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 import apiClient from '@/components/api/axios';
 import { useRouter } from 'vue-router';
 import { ref } from 'vue';
@@ -54,8 +55,8 @@ const login = async () => {
     const response = await apiClient.post('/auth/login', data);
     const token = response.data.access_token;
     const role = response.data.user.role;
-    console.log(role);
     localStorage.setItem('token', token);
+    localStorage.setItem('username', response.data.user.username);
     localStorage.setItem('role', role);
     if(role === 'admin'){
       router.push('/admin')
@@ -63,7 +64,7 @@ const login = async () => {
     else{
       router.push('/');
     }
-    alert("Login Successful")
+    toast("Login Successful")
   }
   catch(error){
     if (error.response){

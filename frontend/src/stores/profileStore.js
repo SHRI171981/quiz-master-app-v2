@@ -24,7 +24,7 @@ export const useProfileStore = defineStore('profileStore', {
     findXP() {
       this.totalXP =  this.daysSince * 1 + this.quizzesCompleted * 10;
       this.level = Math.floor(this.totalXP / 100);
-      this.levelXP = this.totalXP - (this.level * 200);
+      this.levelXP = this.totalXP - (this.level * 100);
     },
 
     async fetchProfile() {

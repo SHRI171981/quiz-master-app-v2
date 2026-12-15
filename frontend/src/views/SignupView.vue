@@ -76,6 +76,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 import { ref, computed } from 'vue';
 import apiClient from '@/components/api/axios';
 import { useRouter } from 'vue-router';
@@ -113,7 +114,7 @@ const signup = async () => {
 
   try {
     await apiClient.post('/auth/register', payload);
-    alert('Signup successful!');
+    toast('Signup successful!');
     router.push('/login');
     return
   } catch (error) {

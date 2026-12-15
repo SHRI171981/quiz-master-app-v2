@@ -35,6 +35,7 @@ const logout = () => {
   if (window.confirm("Are you sure you want to logout?")) {
     localStorage.removeItem('token');
     localStorage.removeItem('role');
+    localStorage.removeItem('username');
     router.push('/login');
   }
 };

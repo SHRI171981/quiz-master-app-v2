@@ -28,7 +28,8 @@ class Config:
     MAIL_DEFAULT_SENDER = MAIL_USERNAME
 
     # --- NEW: Caching Configuration ---
-    CACHE_TYPE = 'RedisCache'
+    # Set CACHE_TYPE=SimpleCache to run without Redis (e.g. a hosted demo)
+    CACHE_TYPE = os.getenv('CACHE_TYPE', 'RedisCache')
     # Use a different database number (e.g., 1) to keep cache separate from Celery
-    CACHE_REDIS_URL = 'redis://localhost:6379/1' 
+    CACHE_REDIS_URL = os.getenv('CACHE_REDIS_URL', 'redis://localhost:6379/1')
     CACHE_DEFAULT_TIMEOUT = 300 # Default cache expiry in seconds (5 minutes)

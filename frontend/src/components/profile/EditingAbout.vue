@@ -92,6 +92,7 @@
 </template>
 
 <script setup>
+import { toast } from '@/composables/useToast';
 import { ref, computed, onMounted } from 'vue';
 import { useProfileStore } from '@/stores/profileStore';
 import { storeToRefs } from 'pinia';
@@ -128,7 +129,7 @@ const save_and_reload = async () => {
     await profileStore.editProfile(newProfile.value);
     // If the save is successful, emit the 'toggle' event to switch the view.
     emit('toggle');
-    alert("Profile Edited Successfully!");
+    toast("Profile Edited Successfully!");
   } catch (error) {
     // If the store action throws an error, it will be caught here.
     // The 'errorType' from the store will be displayed in the template.

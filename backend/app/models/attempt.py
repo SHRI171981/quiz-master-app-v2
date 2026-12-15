@@ -1,3 +1,4 @@
+import os
 from app import db
 from datetime import datetime
 
@@ -35,5 +36,6 @@ class Attempt(db.Model):
             "user_name": self.user.username,
             "chapter_name": self.quiz.chapter.name,
             "subject_name": self.quiz.chapter.subject.name,
-            "is_ended": self.quiz.is_ended
+            # Demo mode (QUIZ_ALWAYS_OPEN=1): a submitted attempt can be reviewed straight away
+            "is_ended": self.quiz.is_ended or (os.environ.get('QUIZ_ALWAYS_OPEN') == '1' and self.completed)
         }
