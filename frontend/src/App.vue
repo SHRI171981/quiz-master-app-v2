@@ -5,24 +5,26 @@
     </div>
 
   <RouterView :key="$route.fullPath" />
+  <ToastHost />
 </template>
 
 <script setup>
 import UserNavBar from '@/components/nav/UserNavBar.vue';
 import AdminNavBar from '@/components/nav/AdminNavBar.vue';
 import GuestNavBar from '@/components/nav/GuestNavBar.vue';
+import ToastHost from '@/components/ToastHost.vue';
 
-import { onMounted, ref, computed } from 'vue';
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 
-const role = ref(null);
+const route = useRoute();
 
-onMounted(() => {
-  role.value = localStorage.getItem('role');
-})
-
+// Re-read the role on every navigation so the top bar updates right after login/logout
 const navbarComponent = computed(() => {
-  if (role.value === 'admin') return AdminNavBar;
-  if (role.value === 'user') return UserNavBar;
+  route.fullPath;
+  const role = localStorage.getItem('role');
+  if (role === 'admin') return AdminNavBar;
+  if (role === 'user') return UserNavBar;
   return GuestNavBar; // fallback
 });
 
