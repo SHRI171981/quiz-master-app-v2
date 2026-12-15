@@ -1,0 +1,39 @@
+# Render Blueprint: Quiz Master (Vue frontend + Flask API).
+# In Render: New > Blueprint > pick this repo. The API ships with its SQLite demo database,
+# so it comes up with data; changes made on the free tier are lost when the service restarts.
+services:
+  # Flask API
+  - type: web
+    name: shri-quizmaster-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # one worker: the demo cache (SimpleCache) lives in process memory
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CACHE_TYPE            # no Redis on the free tier
+        value: SimpleCache
+      - key: QUIZ_ALWAYS_OPEN      # demo mode: quizzes stay open so visitors can take them
+        value: "1"
+
+  # Vue frontend (static build)
+  - type: web
+    name: shri-quizmaster
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: VITE_API_URL
+        value: https://shri-quizmaster-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
