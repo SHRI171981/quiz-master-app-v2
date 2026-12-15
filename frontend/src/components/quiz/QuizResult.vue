@@ -51,7 +51,7 @@
     </div>
   </div>
   <div v-else>
-    Loadng
+    Loading
   </div>
 </template>
 
